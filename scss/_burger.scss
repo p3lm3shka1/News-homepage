@@ -1,0 +1,87 @@
+@use "./variables" as *;
+@use "./mixins" as *;
+
+.burger__menu {
+  display: none;
+  position: absolute;
+  top: 33px;
+  right: 20px;
+  z-index: 1000;
+}
+
+.burger__menu-icon {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  position: relative;
+  z-index: 1002;
+
+  img {
+    width: 40px;
+    height: 40px;
+    display: block;
+  }
+}
+
+.burger__overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba($very-dark-blue, 0.35);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+  z-index: 1000;
+}
+
+.burger__menu-links {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 $spacing-2;
+  position: fixed;
+  top: 0;
+  right: 0;
+  max-width: 280px;
+  width: 70%;
+  height: 100vh;
+  background: $off-white;
+  transform: translateX(100%);
+  transition: $transition;
+  z-index: 1001;
+
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  li + li {
+    margin-top: $spacing-1-5;
+  }
+
+  a {
+    text-decoration: none;
+    color: $very-dark-blue;
+    font-size: 20px;
+    font-weight: $f-w-400;
+    transition: $transition;
+
+    &:hover {
+      color: $soft-red;
+    }
+  }
+}
+
+.burger__menu.is-open {
+  .burger__overlay {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .burger__menu-links {
+    transform: translateX(0);
+  }
+}

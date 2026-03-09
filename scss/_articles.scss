@@ -1,0 +1,40 @@
+@use "./variables" as *;
+@use "./mixins" as *;
+
+.articles {
+  @include grid-repeat;
+  padding: $spacing-3 0;
+}
+
+.articles__content {
+  display: flex;
+}
+
+.articles__image {
+  width: 130px;
+  height: 130px;
+}
+
+.articles__item {
+  margin: 0 $spacing-1;
+
+  .articles__title {
+    margin-bottom: $spacing-1;
+    color: $soft-red;
+  }
+  .articles__item-title {
+    transition: $transition;
+    color: $very-dark-blue;
+    margin: $spacing-1 0;
+
+    &:hover {
+      cursor: pointer;
+      color: $soft-red;
+    }
+  }
+  .articles__item-description {
+    font-size: 15px;
+    margin: $spacing-1 0;
+    color: $dark-grayish-blue;
+  }
+}

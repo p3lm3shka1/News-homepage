@@ -1,0 +1,28 @@
+@use "./variables" as *;
+@use "./mixins" as *;
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: $spacing-1 0;
+}
+.navbar__logo {
+  width: 100%;
+}
+
+.navbar__menu {
+  display: flex;
+  gap: $spacing-2;
+  list-style: none;
+  a {
+    text-decoration: none;
+    color: $dark-grayish-blue;
+    font-weight: $f-w-400;
+    transition: $transition;
+
+    &:hover {
+      color: $soft-orange;
+    }
+  }
+}

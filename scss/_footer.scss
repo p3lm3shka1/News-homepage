@@ -1,0 +1,18 @@
+@use "./variables" as *;
+@use "./mixins" as *;
+
+.attribution {
+  margin-top: $spacing-2;
+  color: $dark-grayish-blue;
+  text-align: center;
+
+  a {
+    text-decoration: none;
+    color: $very-dark-blue;
+    transition: $transition;
+
+    &:hover {
+      color: $soft-red;
+    }
+  }
+}
